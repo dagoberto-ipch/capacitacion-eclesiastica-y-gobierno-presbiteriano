@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Disciplina Eclesiástica - Clase para Catecúmenos</title>
+  <style>
+    :root {
+      --navy: #0f2f4f; --blue: #1f6fa8; --gold: #b8860b; --bg: #f5f7fa;
+      --card: #ffffff; --text: #233142; --muted: #5b6b7c; --line: #dbe5ef;
+      --soft: #eef5fb; --warn: #fff7e6;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .page { max-width: 980px; margin: 0 auto; padding: 32px 20px 60px; }
+    header { background: linear-gradient(135deg, var(--navy), #163f66); color: #fff; padding: 36px 32px; border-radius: 14px; box-shadow: 0 8px 24px rgba(15,47,79,.18); }
+    .eyebrow { font: 700 12px/1.2 Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #cfe3f5; margin-bottom: 10px; }
+    h1 { margin: 0 0 10px; font-size: clamp(30px, 5vw, 46px); line-height: 1.15; }
+    .subtitle { margin: 0; font-size: 19px; color: #e7f1fa; max-width: 760px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; font: 13px/1.4 Arial, sans-serif; }
+    .meta span { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18); padding: 7px 12px; border-radius: 999px; }
+    section, .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 24px 26px; margin-top: 22px; box-shadow: 0 1px 2px rgba(20,40,60,.04); }
+    h2 { margin: 0 0 14px; font-size: 28px; color: var(--navy); line-height: 1.25; }
+    h3 { margin: 22px 0 10px; font: 700 16px/1.3 Arial, sans-serif; color: var(--blue); text-transform: uppercase; letter-spacing: .04em; }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 10px 0 14px 22px; padding: 0; }
+    li { margin: 7px 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+    .mini { background: var(--soft); border: 1px solid #d4e4f2; border-radius: 10px; padding: 16px 18px; }
+    .mini h4 { margin: 0 0 8px; font: 700 14px/1.3 Arial, sans-serif; color: var(--navy); text-transform: uppercase; letter-spacing: .04em; }
+    .verse { border-left: 4px solid var(--gold); background: #fffaf0; padding: 14px 16px; margin: 12px 0; border-radius: 0 8px 8px 0; }
+    .verse .ref { display: block; margin-top: 6px; font: 700 12px/1.2 Arial, sans-serif; color: #7a5b00; letter-spacing: .03em; }
+    .note { background: var(--warn); border: 1px solid #ecd89f; padding: 14px 16px; border-radius: 10px; font-size: 16px; }
+    .steps { counter-reset: step; list-style: none; margin-left: 0; }
+    .steps li { counter-increment: step; position: relative; padding-left: 44px; margin: 14px 0; }
+    .steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--blue); color: #fff; font: 700 14px/28px Arial, sans-serif; text-align: center; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 16px; }
+    th, td { border: 1px solid var(--line); padding: 10px 12px; vertical-align: top; text-align: left; }
+    th { background: #f0f6fc; color: var(--navy); font: 700 13px/1.3 Arial, sans-serif; text-transform: uppercase; letter-spacing: .03em; }
+    .small { font-size: 15px; color: var(--muted); }
+    .source { font: 13px/1.6 Arial, sans-serif; color: var(--muted); }
+    .footer { margin-top: 24px; text-align: center; font: 13px/1.5 Arial, sans-serif; color: var(--muted); }
+    @media print {
+      body { background: #fff; }
+      .page { max-width: none; padding: 0; }
+      header, section, .card { box-shadow: none; break-inside: avoid; }
+      a { color: inherit; text-decoration: none; }
+    }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } header, section, .card { padding: 20px; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="eyebrow">Clase para Catecúmenos · Iglesia Presbiteriana de Chile</div>
+      <h1>Disciplina Eclesiástica</h1>
+      <p class="subtitle">Entender el cuidado pastoral y el proceso de disciplina en la iglesia: una expresión del amor de Cristo para proteger la verdad, restaurar al creyente y edificar a la congregación.</p>
+      <div class="meta">
+        <span>Objetivo: comprensión pastoral y bíblica</span>
+        <span>Base: Estatuto IPCh, Libro Sexto</span>
+        <span>Duración sugerida: 45–60 min</span>
+      </div>
+    </header>
+
+    <section>
+      <h2>1. Objetivo de la clase</h2>
+      <p>Al terminar esta clase, el catecúmeno podrá:</p>
+      <ul>
+        <li><strong>Explicar</strong> qué es la disciplina eclesiástica y por qué no es un castigo arbitrario.</li>
+        <li><strong>Reconocer</strong> que su fin principal es pastoral: la gloria de Cristo, el arrepentimiento y la restauración.</li>
+        <li><strong>Identificar</strong> los pasos generales, garantías y posibles sanciones del proceso disciplinario en la IPCh.</li>
+      </ul>
+      <div class="note"><strong>Idea clave:</strong> La disciplina no es lo opuesto al amor pastoral; es una de las formas en que la iglesia cuida a sus miembros.</div>
+    </section>
+
+    <section>
+      <h2>2. Fundamento bíblico</h2>
+      <div class="verse">
+        “Si tu hermano peca contra ti, ve y repréndele estando tú y él solos; si te oyere, has ganado a tu hermano...”
+        <span class="ref">Mateo 18:15–17</span>
+      </div>
+      <div class="verse">
+        “Hermanos, si alguno fuere sorprendido en alguna falta, vosotros que sois espirituales, restauradle con espíritu de mansedumbre, considerándote a ti mismo, no sea que tú también seas tentado.”
+        <span class="ref">Gálatas 6:1</span>
+      </div>
+      <div class="verse">
+        “Porque el Señor al que ama, disciplina, y azota a todo el que recibe por hijo... pero después da fruto apacible de justicia.”
+        <span class="ref">Hebreos 12:6, 11</span>
+      </div>
+      <div class="grid">
+        <div class="mini">
+          <h4>Qué enseña la Biblia</h4>
+          <ul>
+            <li>Dios disciplina a sus hijos por amor.</li>
+            <li>La corrección busca restauración, no humillación.</li>
+            <li>La iglesia debe cuidar la verdad y la santidad.</li>
+          </ul>
+        </div>
+        <div class="mini">
+          <h4>Qué evita la disciplina bíblica</h4>
+          <ul>
+            <li>La venganza personal o el chisme.</li>
+            <li>La indiferencia ante el pecado.</li>
+            <li>El trato injusto o apresurado.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Qué es la disciplina eclesiástica</h2>
+      <p>Según el Estatuto de la IPCh, la disciplina es el <strong>ejercicio ordenado y oportuno de la autoridad conferida a la Iglesia por nuestro Señor Jesucristo</strong>. Comprende el cuidado sobre la enseñanza, dirección y orden respecto de sus miembros, oficiales, consejos y organizaciones, para su edificación y el cumplimiento de su misión.</p>
+      <div class="grid">
+        <div class="mini">
+          <h4>No es</h4>
+          <ul>
+            <li>Venganza o castigo impulsivo.</li>
+            <li>Una comisión especial al margen del Estatuto.</li>
+            <li>Un proceso sin derecho a defensa.</li>
+          </ul>
+        </div>
+        <div class="mini">
+          <h4>Sí es</h4>
+          <ul>
+            <li>Cuidado pastoral y espiritual.</li>
+            <li>Protección de la doctrina y la comunión.</li>
+            <li>Un llamado al arrepentimiento y la restauración.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="small"><strong>Referencia:</strong> Estatuto IPCh, Libro Sexto, Título I, Art. 123–126.</p>
+    </section>
+
+    <section>
+      <h2>4. Fines de la disciplina</h2>
+      <p>El Artículo 124 señala que el fin de la disciplina eclesiástica es:</p>
+      <ul>
+        <li><strong>Defender la verdad</strong> y restablecer la gloria y autoridad de Cristo ante una o más ofensas.</li>
+        <li><strong>Remover el escándalo</strong> y corregir el daño espiritual.</li>
+        <li><strong>Conservar la pureza de la doctrina</strong> y la edificación de la Iglesia.</li>
+        <li><strong>Buscar el arrepentimiento</strong> del ofensor y el bien espiritual de todos.</li>
+      </ul>
+      <div class="note"><strong>Pastoralmente:</strong> la disciplina busca que el pecado sea tratado con verdad y gracia, no escondido ni expuesto con crueldad.</div>
+    </section>
+
+    <section>
+      <h2>5. Principios y garantías</h2>
+      <p>El Artículo 126 establece garantías importantes para que el proceso sea justo:</p>
+      <table>
+        <thead>
+          <tr><th>Principio</th><th>Qué significa</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Conforme al Estatuto</td><td>Nadie puede ser juzgado por comisiones especiales ni fuera del procedimiento establecido.</td></tr>
+          <tr><td>Derecho a defensa</td><td>Todo miembro tiene derecho a defenderse; el consejo debe facilitar asesoramiento si es necesario.</td></tr>
+          <tr><td>Debido proceso</td><td>La sentencia debe fundarse en un proceso tramitado conforme a normas y garantías.</td></tr>
+          <tr><td>No se presume culpa</td><td>No se presume de derecho la responsabilidad del ofensor.</td></tr>
+          <tr><td>Interpretación restrictiva</td><td>Las normas que restringen derechos del acusado no se aplican por analogía.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>6. Qué es una ofensa eclesiástica</h2>
+      <p>El Artículo 127 define ofensa como aquello contrario a las Sagradas Escrituras, a los símbolos de fe de la IPCh, a este Estatuto, o aquello que, aunque no sea ofensivo por naturaleza, puede tentar a otros a ofender o destruir la edificación espiritual.</p>
+      <div class="grid">
+        <div class="mini">
+          <h4>Puede ser ofensa</h4>
+          <ul>
+            <li>Conducta contraria a la Biblia.</li>
+            <li>Enseñanza o práctica contraria a la doctrina confesional.</li>
+            <li>Actos que dañan la paz, unidad o edificación de la iglesia.</li>
+          </ul>
+        </div>
+        <div class="mini">
+          <h4>No se trata a la ligera</h4>
+          <ul>
+            <li>No todo desacuerdo es una ofensa disciplinable.</li>
+            <li>Debe poder probarse conforme a Escritura y Estatuto.</li>
+            <li>El consejo debe actuar con prudencia, objetividad y cordura.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="small"><strong>Referencia:</strong> Arts. 127–130. Los consejos también pueden incurrir en ofensas por injusticia, abuso de autoridad o desobediencia disciplinaria (Art. 128).</p>
+    </section>
+
+    <section>
+      <h2>7. Cómo se inicia y desarrolla el proceso</h2>
+      <p>El Estatuto contempla un proceso ordenado. Antes de iniciar acciones formales, los consejos deben agotar medios persuasivos y corregir faltas cuando sea posible.</p>
+      <ol class="steps">
+        <li><strong>Inicio:</strong> una ofensa puede llegar al consejo por <em>queja</em> (del ofendido), <em>denuncia</em> (de otro), o <em>vindicación</em> (quien busca aclarar una acusación falsa). Debe presentarse por escrito y firmada (Art. 191).</li>
+        <li><strong>Evaluación inicial:</strong> el consejo verifica si corresponde iniciar proceso, recordando la seriedad del asunto y procurando evitar intereses indebidos (Arts. 192–196).</li>
+        <li><strong>Citación y descargos:</strong> se notifica al acusado, se le da copia de la acusación y oportunidad de responder. La primera comparecencia suele ser personal (Arts. 180, 197, 215).</li>
+        <li><strong>Audiencia preparatoria:</strong> se revisan excepciones, se intenta conciliación cuando corresponde, se reciben pruebas y se fija la audiencia de juicio (Art. 216).</li>
+        <li><strong>Audiencia de juicio:</strong> se rinden pruebas, se escuchan alegaciones y el tribunal aprecia la prueba con sana crítica (Arts. 217–219).</li>
+        <li><strong>Sentencia:</strong> puede ser absolutoria o condenatoria, debe ser fundamentada y notificada. La sentencia absolutoria puede llevar a reivindicación (Arts. 220–223, 241).</li>
+        <li><strong>Recursos:</strong> según corresponda, existen reposición, apelación y revisión ante instancias superiores (Arts. 228–239).</li>
+      </ol>
+      <div class="note"><strong>Mateo 18 en la práctica:</strong> el ideal bíblico es que muchos problemas se resuelvan con conversación, arrepentimiento y reconciliación antes de escalar a un proceso formal.</div>
+    </section>
+
+    <section>
+      <h2>8. Sanciones, restauración y cuidado pastoral</h2>
+      <p>Las sanciones no son un fin en sí mismas. Deben aplicarse con prudencia, discreción y amor, buscando despertar arrepentimiento (Art. 163).</p>
+      <table>
+        <thead>
+          <tr><th>Sanción</th><th>En qué consiste</th><th>Sentido pastoral</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Amonestación</td><td>Llamada de atención verbal o escrita, advirtiendo la falta y exhortando a corregirse.</td><td>Corregir temprano y proteger al creyente.</td></tr>
+          <tr><td>Suspensión</td><td>Privación temporal de derechos; en oficiales, también del ejercicio del oficio. No dura más de dos años.</td><td>Dar un tiempo serio de reflexión, arrepentimiento y seguimiento.</td></tr>
+          <tr><td>Destitución</td><td>Pone término al ejercicio y dignidad de un cargo u oficio eclesiástico.</td><td>Resguardar la responsabilidad y el testimonio del servicio.</td></tr>
+          <tr><td>Exclusión</td><td>Elimina al ofensor de la comunión de la iglesia cuando se muestra incorregible y contumaz, tras agotar recursos.</td><td>Medida grave y final, buscando aún el arrepentimiento y la pureza de la iglesia.</td></tr>
+        </tbody>
+      </table>
+      <h3>Restauración</h3>
+      <p>La persona sancionada puede ser restaurada cuando da prueba de arrepentimiento (Art. 244). La restauración devuelve derechos y privilegios suspendidos o extinguidos, pero no implica automáticamente el reintegro a un oficio (Art. 245). Esto muestra el equilibrio bíblico: <strong>gracia real, pero también responsabilidad real</strong>.</p>
+    </section>
+
+    <section>
+      <h2>9. Preguntas para conversar</h2>
+      <ol>
+        <li>¿Por qué la disciplina eclesiástica puede ser una expresión de amor y no solo de autoridad?</li>
+        <li>¿Qué diferencia hay entre corregir a alguien en privado y llevar un asunto a un proceso formal?</li>
+        <li>¿Qué garantías del proceso te ayudan a confiar en que la iglesia busca justicia y cuidado?</li>
+        <li>¿Cómo deberíamos recibir una corrección pastoral cuando nos equivocamos?</li>
+      </ol>
+      <div class="note"><strong>Aplicación pastoral:</strong> En la iglesia no somos consumidores, sino miembros de una familia. Cuidarnos mutuamente incluye animar, enseñar, corregir y restaurar con humildad.</div>
+    </section>
+
+    <section class="card">
+      <h2>Resumen para recordar</h2>
+      <ul>
+        <li>La disciplina es <strong>cuidado pastoral</strong> bajo la autoridad de Cristo.</li>
+        <li>Su meta es la <strong>restauración</strong>, la verdad y la edificación de la iglesia.</li>
+        <li>Debe ejercerse con <strong>prudencia, justicia, derecho a defensa y amor</strong>.</li>
+        <li>Las sanciones existen, pero la esperanza cristiana siempre apunta al <strong>arrepentimiento y la restauración</strong>.</li>
+      </ul>
+      <p class="source"><strong>Fuente principal:</strong> Estatuto de la Iglesia Presbiteriana de Chile, Libro Sexto “De la Disciplina Eclesiástica”, Arts. 123–247 (texto consultado en la copia digital del Estatuto en este workspace). Referencia solicitada por el usuario: “Estatuto IPCH con indice.docx”. Este material es una guía didáctica para catecúmenos y no reemplaza la lectura del Estatuto ni el acompañamiento pastoral.</p>
+    </section>
+
+    <div class="footer">Iglesia Presbiteriana de Chile · Material de apoyo para catecúmenos</div>
+  </main>
+</body>
+</html>

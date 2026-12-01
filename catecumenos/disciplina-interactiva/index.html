@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f2f4f">
+  <title>Refuerzo interactivo · Disciplina Eclesiástica</title>
+  <style>
+    :root {
+      --navy: #0f2f4f; --blue: #1f6fa8; --gold: #c5a059; --bg: #f5f7fa;
+      --card: #fff; --text: #233142; --muted: #5b6b7c; --line: #dbe5ef;
+      --soft: #eef5fb; --ok: #2e7d4f; --bad: #b23a3a;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { background: linear-gradient(135deg, var(--navy), #163f66); color: #fff; padding: 34px 20px; text-align: center; }
+    header h1 { margin: 0 0 8px; font-family: Georgia, serif; font-size: clamp(28px, 5vw, 44px); font-weight: 400; }
+    header p { margin: 0 auto; max-width: 720px; color: #d9e7f4; }
+    nav { position: sticky; top: 0; z-index: 10; display: flex; gap: 6px; overflow-x: auto; padding: 10px; background: #fff; border-bottom: 1px solid var(--line); }
+    nav button { flex: 0 0 auto; border: 0; border-radius: 999px; background: #eef3f8; color: var(--navy); padding: 9px 14px; font-weight: 700; cursor: pointer; }
+    nav button.active { background: var(--navy); color: #fff; }
+    main { max-width: 980px; margin: 0 auto; padding: 22px 16px 60px; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(20,40,60,.05); }
+    h2 { margin: 0 0 10px; color: var(--navy); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+    .tile { background: var(--soft); border: 1px solid #d3e3f1; border-radius: 10px; padding: 14px; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+    .tile:hover { transform: translateY(-2px); box-shadow: 0 5px 14px rgba(31,111,168,.14); }
+    .tile h3 { margin: 0 0 6px; font-size: 16px; color: var(--navy); }
+    .tile p { margin: 0; font-size: 14px; color: var(--muted); }
+    .tile.open p { color: var(--text); }
+    .question { margin-bottom: 20px; }
+    .question h3 { margin: 0 0 10px; }
+    .opt { display: block; width: 100%; text-align: left; margin: 7px 0; padding: 11px 13px; border: 1px solid var(--line); border-radius: 9px; background: #fff; cursor: pointer; }
+    .opt:hover { border-color: var(--blue); }
+    .opt.correct { border-color: var(--ok); background: #eaf7ef; }
+    .opt.wrong { border-color: var(--bad); background: #fdecec; }
+    .feedback { display: none; padding: 10px 12px; border-radius: 8px; background: #f4f7fa; font-size: 14px; margin-top: 6px; }
+    .feedback.show { display: block; }
+    .bar { height: 12px; border-radius: 999px; background: #e4ebf2; overflow: hidden; margin: 12px 0; }
+    .bar > span { display: block; height: 100%; width: 0; background: var(--blue); transition: width .2s; }
+    .step-list { list-style: none; padding: 0; margin: 0; }
+    .step-list li { padding: 12px 14px; border: 1px solid var(--line); border-radius: 9px; margin: 8px 0; background: #fff; cursor: grab; }
+    .step-list li.correct { background: #eaf7ef; border-color: var(--ok); }
+    .step-list li.wrong { background: #fdecec; border-color: var(--bad); }
+    button.primary { border: 0; border-radius: 9px; background: var(--navy); color: #fff; padding: 11px 16px; font-weight: 700; cursor: pointer; }
+    button.ghost { border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--navy); padding: 11px 16px; font-weight: 700; cursor: pointer; }
+    .flash { min-height: 120px; padding: 22px; background: linear-gradient(135deg, #fff, #eef5fb); border-radius: 12px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; text-align: center; font-family: Georgia, serif; font-size: 20px; }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .pill { display: inline-block; border-radius: 999px; padding: 4px 10px; background: #e9f2fa; color: var(--navy); font-size: 12px; font-weight: 700; }
+    .small { color: var(--muted); font-size: 14px; }
+    footer { text-align: center; color: var(--muted); padding: 20px; font-size: 13px; }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } header { padding: 26px 14px; } .card { padding: 16px; } }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Disciplina Eclesiástica</h1>
+  <p>Refuerzo interactivo para catecúmenos · Iglesia Presbiteriana de Chile</p>
+</header>
+<nav>
+  <button class="active" data-view="resumen">Resumen</button>
+  <button data-view="quiz">Cuestionario</button>
+  <button data-view="orden">Ordenar pasos</button>
+  <button data-view="flip">Tarjetas</button>
+  <button data-view="recursos">Recursos</button>
+</nav>
+<main>
+  <section id="resumen" class="view active">
+    <div class="card">
+      <h2>Ideas clave</h2>
+      <div class="grid">
+        <div class="tile open"><h3>Cuidado pastoral</h3><p>La disciplina es una forma de cuidar con verdad y amor, no un castigo impulsivo.</p></div>
+        <div class="tile open"><h3>Restauración</h3><p>Su meta es el arrepentimiento, la edificación y la Gloria de Cristo.</p></div>
+        <div class="tile open"><h3>Debido proceso</h3><p>Todo miembro tiene derecho a defensa; no se presume la culpa.</p></div>
+        <div class="tile open"><h3>Comunidad</h3><p>La disciplina protege la doctrina, la paz y la pureza de la iglesia.</p></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Preguntas guía</h2>
+      <ol>
+        <li>¿Por qué la corrección puede ser un acto de amor?</li>
+        <li>¿Qué diferencia hay entre corregir en privado y abrir un proceso?</li>
+        <li>¿Qué garantías protegen al acusado?</li>
+        <li>¿Cómo respondo ante una corrección pastoral?</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="quiz" class="view">
+    <div class="card">
+      <h2>Cuestionario de refuerzo</h2>
+      <p class="small">Elige una respuesta. Verás la explicación y tu puntaje al final.</p>
+      <div class="bar"><span id="quizBar"></span></div>
+      <div id="quizBox"></div>
+      <div class="toolbar"><button id="quizCheck" class="primary">Corregir</button><button id="quizReset" class="ghost">Reiniciar</button></div>
+      <p id="quizScore"></p>
+    </div>
+  </section>
+
+  <section id="orden" class="view">
+    <div class="card">
+      <h2>Ordena el proceso</h2>
+      <p class="small">Usa las flechas para colocar los pasos en el orden correcto.</p>
+      <ul id="stepList" class="step-list"></ul>
+      <div class="toolbar"><button id="orderCheck" class="primary">Comprobar orden</button><button id="orderReset" class="ghost">Mezclar</button></div>
+      <p id="orderMsg"></p>
+    </div>
+  </section>
+
+  <section id="flip" class="view">
+    <div class="card">
+      <h2>Tarjetas de memoria</h2>
+      <div id="flash" class="flash">Toca “Mostrar” para ver la respuesta</div>
+      <div class="toolbar"><button id="flipBtn" class="primary">Mostrar</button><button id="nextBtn" class="ghost">Siguiente</button></div>
+      <p id="flashCount" class="small"></p>
+    </div>
+  </section>
+
+  <section id="recursos" class="view">
+    <div class="card">
+      <h2>Recursos para seguir aprendiendo</h2>
+      <ul>
+        <li><strong>Presentación:</strong> <a href="Disciplina-Eclesiastica-Presentacion.html">Abrir versión de diapositivas</a></li>
+        <li><strong>Documento PDF:</strong> <a href="Disciplina-Eclesiastica-Catecumenos.pdf">Descargar PDF de la clase</a></li>
+        <li><strong>Estudio bíblico:</strong> Mateo 18:15–17; Gálatas 6:1; Hebreos 12:5–11.</li>
+        <li><strong>Estatuto IPCh:</strong> Libro Sexto, arts. 123–247.</li>
+      </ul>
+      <p class="small">Este refuerzo no reemplaza el acompañamiento pastoral ni la lectura completa del Estatuto.</p>
+    </div>
+  </section>
+</main>
+<footer>Iglesia Presbiteriana de Chile · Material formativo para catecúmenos</footer>
+
+<script>
+const preguntas = [
+  {q:'Según el Estatuto, la disciplina es…', o:['Un castigo automático','El ejercicio ordenado de la autoridad conferida por Cristo','Una decisión personal del pastor'], c:1, e:'Art. 123: es ejercicio ordenado y oportuno de la autoridad de Cristo.'},
+  {q:'El fin principal de la disciplina es…', o:['Humillar al ofensor','Defender la verdad y buscar arrepentimiento/restauración','Evitar todo conflicto'], c:1, e:'Art. 124: defender la verdad, restaurar la gloria de Cristo y buscar arrepentimiento.'},
+  {q:'Una garantía del proceso es…', o:['No defender al acusado','El derecho a defensa','Juzgar por comisiones especiales'], c:1, e:'Art. 126: todo miembro tiene derecho a defensa y no puede ser juzgado por comisiones especiales.'},
+  {q:'La vía bíblica preferida para una falta entre hermanos empieza…', o:['En privado, buscando ganar al hermano','Con una denuncia pública','Con exclusión inmediata'], c:0, e:'Mateo 18:15: ve y repréndele estando tú y él solos.'},
+  {q:'La suspensión, en los miembros, es…', o:['La eliminación del rol nacional','Privación temporal de derechos','Solo una amonestación verbal'], c:1, e:'Art. 166: privación temporal de derechos; en oficiales, también del oficio.'},
+  {q:'La exclusión se aplica cuando…', o:['El ofensor se muestra incorregible y contumaz, tras agotar recursos','Hay un desacuerdo menor','Un miembro llega tarde'], c:0, e:'Art. 168: medida grave, solo tras agotar los recursos para restaurar.'},
+  {q:'La restauración requiere…', o:['Pago de una multa','Prueba de arrepentimiento','Voto de silencio'], c:1, e:'Art. 244: toda persona sancionada tiene derecho a la restauración si da prueba de arrepentimiento.'},
+];
+const pasos = [
+  'Se recibe la queja, denuncia o vindicación por escrito.',
+  'El consejo evalúa si corresponde iniciar proceso.',
+  'Se notifica al acusado y se reciben sus descargos.',
+  'Audiencia preparatoria: excepciones, conciliación y prueba.',
+  'Audiencia de juicio: pruebas y alegaciones.',
+  'Sentencia fundamentada, notificación y recursos.'
+];
+const tarjetas = [
+  ['¿Qué es la disciplina?','Cuidado pastoral y ejercicio ordenado de la autoridad de Cristo.'],
+  ['¿Qué busca?','Verdad, arrepentimiento, edificación y Gloria de Cristo.'],
+  ['¿Cómo se inicia?','Queja, denuncia o vindicación, por escrito y firmada.'],
+  ['¿Qué garantía protege al acusado?','Derecho a defensa y no presunción de culpa.'],
+  ['¿Qué sanciones existen?','Amonestación, suspensión, destitución y exclusión.'],
+  ['¿Qué es la restauración?','Restitución del sancionado al goce de derechos, con arrepentimiento.']
+];
+
+const viewBtns = document.querySelectorAll('nav button');
+viewBtns.forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  viewBtns.forEach(x => x.classList.remove('active'));
+  document.getElementById(b.dataset.view).classList.add('active');
+  b.classList.add('active');
+}));
+
+const quizBox = document.getElementById('quizBox');
+function renderQuiz(){
+  quizBox.innerHTML = preguntas.map((p,i)=>`<div class="question" data-i="${i}"><h3>${i+1}. ${p.q}</h3>${p.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}<div class="feedback"></div></div>`).join('');
+  quizBox.querySelectorAll('.opt').forEach(btn=>btn.addEventListener('click',()=>{
+    const q=btn.closest('.question'), i=+q.dataset.i, j=+btn.dataset.j;
+    q.querySelectorAll('.opt').forEach(b=>b.classList.remove('correct','wrong'));
+    btn.classList.add(j===preguntas[i].c?'correct':'wrong');
+    q.querySelector('.feedback').textContent=preguntas[i].e;
+    q.querySelector('.feedback').classList.add('show');
+    actualizarBarra();
+  }));
+  actualizarBarra();
+}
+function actualizarBarra(){
+  const respondidas=[...quizBox.querySelectorAll('.question')].filter(q=>q.querySelector('.opt.correct,.opt.wrong')).length;
+  document.getElementById('quizBar').style.width=(respondidas/preguntas.length*100)+'%';
+}
+document.getElementById('quizCheck').addEventListener('click',()=>{
+  let nota=0;[...quizBox.querySelectorAll('.question')].forEach((q,i)=>{
+    const sel=q.querySelector('.opt.correct,.opt.wrong');
+    if(sel && +sel.dataset.j===preguntas[i].c) nota++;
+  });
+  document.getElementById('quizScore').innerHTML=`<strong>Puntaje: ${nota} de ${preguntas.length}</strong>`;
+});
+document.getElementById('quizReset').addEventListener('click',()=>{renderQuiz();document.getElementById('quizScore').textContent='';});
+renderQuiz();
+
+const stepList=document.getElementById('stepList');
+let orden=[];
+function mezclar(){orden=[...pasos].sort(()=>Math.random()-.5);renderPasos();document.getElementById('orderMsg').textContent='';}
+function renderPasos(){
+  stepList.innerHTML=orden.map((p,i)=>`<li data-i="${i}"><span class="pill">${i+1}</span> ${p} <span style="float:right">↑ ↓</span></li>`).join('');
+  stepList.querySelectorAll('li').forEach((li,i)=>{
+    li.addEventListener('click',()=>{if(i>0){[orden[i-1],orden[i]]=[orden[i],orden[i-1]];renderPasos();}});
+    li.addEventListener('contextmenu',e=>{e.preventDefault();if(i<orden.length-1){[orden[i+1],orden[i]]=[orden[i],orden[i+1]];renderPasos();}});
+  });
+}
+document.getElementById('orderCheck').addEventListener('click',()=>{
+  const bien=orden.every((p,i)=>p===pasos[i]);
+  stepList.querySelectorAll('li').forEach((li,i)=>{li.classList.remove('correct','wrong');li.classList.add(orden[i]===pasos[i]?'correct':'wrong');});
+  document.getElementById('orderMsg').textContent=bien?'¡Correcto! Orden aprendido.':'Revisa los pasos marcados en rojo.';
+});
+document.getElementById('orderReset').addEventListener('click',mezclar);
+mezclar();
+
+let flashI=0, mostrada=false;
+const flash=document.getElementById('flash');
+function renderFlash(){
+  flash.textContent=mostrada?tarjetas[flashI][1]:tarjetas[flashI][0];
+  document.getElementById('flashCount').textContent=`${flashI+1} de ${tarjetas.length}`;
+  document.getElementById('flipBtn').textContent=mostrada?'Ocultar':'Mostrar';
+}
+document.getElementById('flipBtn').addEventListener('click',()=>{mostrada=!mostrada;renderFlash();});
+document.getElementById('nextBtn').addEventListener('click',()=>{flashI=(flashI+1)%tarjetas.length;mostrada=false;renderFlash();});
+renderFlash();
+</script>
+</body>
+</html>
